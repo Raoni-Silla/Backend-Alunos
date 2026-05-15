@@ -7,6 +7,7 @@ import com.agrupa.tat_3ds.models.Usuario;
 import com.agrupa.tat_3ds.repository.GrupoRepository;
 import com.agrupa.tat_3ds.repository.UsuarioRepository;
 import com.agrupa.tat_3ds.service.GrupoUsuarioService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,10 +17,13 @@ import org.springframework.web.bind.annotation.*;
 @CrossOrigin(origins = "http://localhost:4200")
 public class GrupoUsuarioController {
 
+
     @Autowired
     private GrupoUsuarioService grupoUsuarioService;
+
     @Autowired
     private UsuarioRepository usuarioRepository;
+
     @Autowired
     private GrupoRepository grupoRepository;
 
