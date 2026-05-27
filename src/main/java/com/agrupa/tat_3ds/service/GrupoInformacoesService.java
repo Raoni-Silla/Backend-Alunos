@@ -7,19 +7,18 @@ import com.agrupa.tat_3ds.models.Grupo;
 import com.agrupa.tat_3ds.models.GrupoUsuario;
 import com.agrupa.tat_3ds.repository.GrupoRepository;
 import com.agrupa.tat_3ds.repository.GrupoUsuarioRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
+@RequiredArgsConstructor
 public class GrupoInformacoesService {
 
-    @Autowired
-    private GrupoRepository grupoRepo;
-
-    @Autowired
-    private GrupoUsuarioRepository grupoUsuarioRepo;
+    private final GrupoRepository grupoRepo;
+    private final GrupoUsuarioRepository grupoUsuarioRepo;
 
     public GrupoInformacoesDTO getInformacoes(Integer idGrupo) {
         Grupo grupo = grupoRepo.findById(idGrupo)

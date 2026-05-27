@@ -2,30 +2,30 @@ package com.agrupa.tat_3ds.controller;
 
 import com.agrupa.tat_3ds.dto.GrupoUsuarioResponseDTO;
 import com.agrupa.tat_3ds.dto.MoverUsuarioDTO;
+import com.agrupa.tat_3ds.form.AdicionarNovoAlunoForm;
+import com.agrupa.tat_3ds.form.MoverAlunoForm;
 import com.agrupa.tat_3ds.models.GrupoUsuario;
 import com.agrupa.tat_3ds.models.Usuario;
 import com.agrupa.tat_3ds.repository.GrupoRepository;
 import com.agrupa.tat_3ds.repository.UsuarioRepository;
 import com.agrupa.tat_3ds.service.GrupoUsuarioService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @RestController
 @RequestMapping("/grupos-usuarios")
 @CrossOrigin(origins = "http://localhost:4200")
+@RequiredArgsConstructor
 public class GrupoUsuarioController {
 
-
-    @Autowired
-    private GrupoUsuarioService grupoUsuarioService;
-
-    @Autowired
-    private UsuarioRepository usuarioRepository;
-
-    @Autowired
-    private GrupoRepository grupoRepository;
+    private final GrupoUsuarioService grupoUsuarioService;
+    private final UsuarioRepository usuarioRepository;
+    private final GrupoRepository grupoRepository;
 
     @PostMapping("/mover")
     public ResponseEntity<?> mover(@RequestBody MoverUsuarioDTO dto) {
@@ -87,4 +87,29 @@ public class GrupoUsuarioController {
         return ResponseEntity.ok("Vagas limpas (usuários removidos) em " + count + " registros no grupo " + idGrupo + ".");
     }
 
+
+    /**
+     * Move um aluno de um grupo para outro.
+     *
+     * <p>Recebe os dados necessários para localizar o aluno,
+     * identificar os grupos de origem e destino e realizar
+     * a atualização do vínculo entre usuário e grupo.</p>
+     *
+     * @param moverAlunoForm objeto contendo os dados da movimentação
+     * do aluno entre grupos
+     *
+     * @return ResponseEntity sem conteúdo indicando que a operação
+     * foi realizada com sucesso
+     */
+    @PostMapping(path = "/mover-aluno-grupo")
+    public ResponseEntity<Void> moverAlunoDeUmGrupoParaOutro (@Valid @RequestBody MoverAlunoForm moverAlunoForm){
+        grupoUsuarioService.moverAluno(moverAlunoForm);
+        return ResponseEntity.ok().build();
+    }
+
+    @PostMapping(path = "/adicionar-aluno")
+    public ResponseEntity<Map<String, String>> adicionarNovoAlunoNoGrupo(@Valid @RequestBody AdicionarNovoAlunoForm alunoForm){
+        grupoUsuarioService.adicionarNovoAlunoEmUmGrupoEspecifico(alunoForm);
+        return ResponseEntity.ok(Map.of("mensagem", "Aluno adicionado com sucesso"));
+    }
 }

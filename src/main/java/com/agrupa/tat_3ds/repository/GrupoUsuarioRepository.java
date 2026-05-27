@@ -14,4 +14,7 @@ public interface GrupoUsuarioRepository extends JpaRepository<GrupoUsuario, Inte
     List<GrupoUsuario> findByGrupo(Grupo grupo);
     List<GrupoUsuario> findByUsuario(Usuario usuario);
     Optional<GrupoUsuario> findByUsuarioAndGrupo(Usuario usuario, Grupo grupo);
+    // Busca a primeira vaga vazia do grupo ordenando pela posição (1, 2, 3...)
+    Optional<GrupoUsuario> findFirstByGrupoIdGrupoAndUsuarioIsNullOrderByPosicaoAsc(Integer idGrupo);
+    int countByGrupoIdGrupo(Integer id);
 }

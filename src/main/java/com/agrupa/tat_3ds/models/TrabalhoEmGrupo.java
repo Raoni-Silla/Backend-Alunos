@@ -13,7 +13,7 @@ import lombok.Data;
 @AllArgsConstructor
 @Entity
 @Data
-@Table(name = "trabalho_em_groupo")
+@Table(name = "trabalho_em_grupo")
 public class TrabalhoEmGrupo {
 
     @Id
